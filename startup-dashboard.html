@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Dashboard | Venture Join</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="startup-dashboard">
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=80&h=80" alt="Venture Join">
+        <h1>Venture Join</h1>
+      </div>
+      <div class="nav-links">
+        <a href="messaging.html" class="notification"><i class="fas fa-envelope"></i> <span id="message-count">0</span></a>
+        <div class="user-dropdown">
+          <button class="user-btn"><i class="fas fa-user-circle"></i> <span id="startup-name">Startup</span> <i class="fas fa-caret-down"></i></button>
+          <div class="dropdown-content">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+      <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <div class="sidebar">
+      <div class="sidebar-menu">
+        <a href="#" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="messaging.html"><i class="fas fa-envelope"></i> Messages</a>
+      </div>
+      <div class="stats-card">
+        <h3>Funding Summary</h3>
+        <div class="stat-item">
+          <span>Total Raised</span>
+          <strong id="total-raised">₹0</strong>
+        </div>
+        <div class="stat-item">
+          <span>Investors</span>
+          <strong id="investor-count">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h2>Your Startup Profile</h2>
+      </div>
+
+      <div class="startup-profile">
+        <div class="profile-header">
+          <img src="" alt="Startup Logo" id="startup-logo">
+          <div>
+            <h3 id="startup-name-display">Startup Name</h3>
+            <span class="industry-label" id="startup-industry">Industry</span>
+          </div>
+        </div>
+        <div class="profile-details">
+          <p id="startup-description">Startup description goes here...</p>
+          <div class="detail-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span id="startup-location">Location</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-globe"></i>
+            <a href="#" id="startup-website" target="_blank">Website</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Your Investors</h2>
+      </div>
+
+      <div class="investors-grid" id="investors-grid">
+        <!-- Investors will be loaded here by JavaScript -->
+      </div>
+
+      <div class="section-header">
+        <h2>Recent Messages</h2>
+        <a href="messaging.html" class="btn outline">View All Messages</a>
+      </div>
+
+      <div class="messages-preview" id="messages-preview">
+        <!-- Recent messages will be loaded here by JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

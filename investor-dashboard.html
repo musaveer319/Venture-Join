@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investor Dashboard | Venture Join</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3063/3063188.png" type="image/x-icon">
+</head>
+<body class="investor-dashboard">
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/3063/3063188.png" alt="Venture Join">
+        <h1>Venture Join</h1>
+      </div>
+      <div class="nav-links">
+        <a href="messaging.html" class="notification"><i class="fas fa-envelope"></i> <span id="message-count">0</span></a>
+        <div class="user-dropdown">
+          <button class="user-btn"><i class="fas fa-user-circle"></i> <span id="username">Investor</span> <i class="fas fa-caret-down"></i></button>
+          <div class="dropdown-content">
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+      <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <div class="sidebar">
+      <div class="sidebar-menu">
+        <a href="#" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+        <a href="messaging.html"><i class="fas fa-envelope"></i> Messages</a>
+      </div>
+      <div class="stats-card">
+        <h3>Investment Summary</h3>
+        <div class="stat-item">
+          <span>Total Invested</span>
+          <strong id="total-invested">₹0</strong>
+        </div>
+        <div class="stat-item">
+          <span>Startups Funded</span>
+          <strong id="startup-count">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h2>Available Startups</h2>
+        <div class="search-filter">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search startups...">
+            <button type="button" id="search-btn"><i class="fas fa-search"></i></button>
+          </div>
+          <select id="industry-filter">
+            <option value="">All Industries</option>
+            <option value="tech">Technology</option>
+            <option value="health">Healthcare</option>
+            <option value="finance">Finance</option>
+            <option value="education">Education</option>
+            <option value="energy">Energy</option>
+            <option value="food">Food</option>
+            <option value="travel">Travel</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="startup-grid" id="startup-grid">
+        <!-- Startups will be loaded here by JavaScript -->
+      </div>
+
+      <div class="section-header">
+        <h2>Your Investments</h2>
+      </div>
+
+      <div class="investments-grid" id="investments-grid">
+        <!-- Investments will be loaded here by JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="investment-modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>Make Investment</h2>
+      <div class="modal-body" id="modal-startup-info"></div>
+      <form id="investment-form">
+        <div class="form-group">
+          <label for="investment-amount">Investment Amount (₹)</label>
+          <input type="number" id="investment-amount" min="10000" step="1000" required>
+        </div>
+        <div class="form-group">
+          <label for="investment-notes">Notes (Optional)</label>
+          <textarea id="investment-notes" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn outline cancel-btn">Cancel</button>
+          <button type="submit" class="btn primary">Confirm Investment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="add-investment-modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>Add More Investment</h2>
+      <div class="modal-body" id="add-investment-startup-info"></div>
+      <form id="add-investment-form">
+        <div class="form-group">
+          <label for="add-investment-amount">Additional Amount (₹)</label>
+          <input type="number" id="add-investment-amount" min="10000" step="1000" required>
+        </div>
+        <div class="form-group">
+          <label for="add-investment-notes">Notes (Optional)</label>
+          <textarea id="add-investment-notes" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn outline cancel-btn">Cancel</button>
+          <button type="submit" class="btn primary">Add Investment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

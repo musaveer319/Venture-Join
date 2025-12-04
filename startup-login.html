@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Startup Login | Venture Join</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="login-bg">
+    <form class="login-card" id="startup-login-form">
+      <h2><i class="fas fa-rocket"></i> Startup Login</h2>
+      <label>
+        Startup ID
+        <input type="text" id="startup-id" autocomplete="username" required autofocus />
+      </label>
+      <label>
+        Password
+        <input type="password" id="startup-password" autocomplete="current-password" required />
+      </label>
+      <button type="submit" class="btn primary">Login</button>
+      <p id="login-msg" class="login-msg"></p>
+      <p class="demo-note">Demo: demo_startup / test123</p>
+    </form>
+  </main>
+</body>
+</html>
